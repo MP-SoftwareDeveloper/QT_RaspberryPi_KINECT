@@ -70,6 +70,10 @@ void MainWindow::rgb_cb(freenect_device *, void *rgb, uint32_t)
 {
     if(!g_mainwindow) return;
     memcpy(g_mainwindow->rgbImage.bits(), rgb, 640 * 480 * 3);
+
+    static int frameCount =0;
+    if (++frameCount % 30 ==0)
+        qDebug() << "Received frame" << frameCount;
 }
 
 // update video in QLabel
