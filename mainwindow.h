@@ -5,6 +5,7 @@
 #include <QImage>
 #include <QTimer>
 #include <libfreenect.h>
+#include <gpiod.h>
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -30,11 +31,27 @@ private slots:
 
     void on_btnLevel_clicked();
 
+    void toggleLed(int idx);
+
+    void on_btnLED1_clicked();
+
+    void on_btnLED2_clicked();
+
+    void on_btnLED3_clicked();
+
+    void on_btnLED4_clicked();
+
 private:
     Ui::MainWindow *ui;
     freenect_context *f_ctx;
     freenect_device *f_dev;
     QImage rgbImage;
     QTimer *videoTimer;
+
+    gpiod_chip *chip;
+    gpiod_line *leds[4]; //GPIO14,15,18,23
+
+    int blinkCounts[4] = {0,0,0,0};
+    QTimer *blinkTimers[4]; // one timer per LED
 };
 #endif // MAINWINDOW_H

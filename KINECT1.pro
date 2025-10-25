@@ -22,6 +22,11 @@ FORMS += \
  INCLUDEPATH += /usr/local/include/libfreenect
  LIBS += -L/usr/local/lib -lfreenect
 
+INCLUDEPATH += /usr/include/opencv4
+LIBS += -lopencv_core -lopencv_imgproc -lopencv_highgui -lopencv_imgcodecs -lopencv_imgproc -lopencv_videoio
+
+LIBS += -lgpiod
+
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
 else: unix:!android: target.path = /opt/$${TARGET}/bin
